@@ -1,4 +1,4 @@
-import { RESTAURANT_INFO } from '../data/menuData';
+import { RESTAURANT_INFO, getAssetUrl } from '../data/menuData';
 
 export function AboutSection() {
   return (
@@ -40,7 +40,7 @@ export function AboutSection() {
           <div className="grid grid-cols-2 gap-4 lg:col-span-6">
             <div className="overflow-hidden rounded-xl border border-neutral-200 bg-[#F7F7F5]">
               <img
-                src="./assets/products/uru-california-salmon.jpg"
+                src={getAssetUrl('assets/products/uru-california-salmon.jpg')}
                 alt="Urumaki California Salmão preparado no Miss Sushi"
                 loading="lazy"
                 referrerPolicy="no-referrer"
@@ -49,7 +49,7 @@ export function AboutSection() {
             </div>
             <div className="overflow-hidden rounded-xl border border-neutral-200 bg-[#F7F7F5]">
               <img
-                src="./assets/products/poke-miss.jpg"
+                src={getAssetUrl('assets/products/poke-miss.jpg')}
                 alt="Taça Miss Poke com salmão fresco, abacate e caju tostado"
                 loading="lazy"
                 referrerPolicy="no-referrer"
@@ -58,7 +58,7 @@ export function AboutSection() {
             </div>
             <div className="overflow-hidden rounded-xl border border-neutral-200 bg-[#F7F7F5]">
               <img
-                src="./assets/products/hot-hosso-salmao.jpg"
+                src={getAssetUrl('assets/products/hot-hosso-salmao.jpg')}
                 alt="Hot Hosso Salmão estaladiço"
                 loading="lazy"
                 referrerPolicy="no-referrer"
@@ -67,7 +67,7 @@ export function AboutSection() {
             </div>
             <div className="overflow-hidden rounded-xl border border-neutral-200 bg-[#F7F7F5]">
               <img
-                src="./assets/products/gun-salmon.jpg"
+                src={getAssetUrl('assets/products/gun-salmon.jpg')}
                 alt="Gunkan de Salmão com ovo de codorniz e trufa negra"
                 loading="lazy"
                 referrerPolicy="no-referrer"

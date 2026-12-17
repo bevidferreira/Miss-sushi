@@ -14,6 +14,14 @@ export interface MenuCategory {
   items: MenuItem[];
 }
 
+export function getAssetUrl(relativePath: string): string {
+  const base =
+    (typeof window !== 'undefined' &&
+      (window as unknown as { __ASSET_BASE__?: string }).__ASSET_BASE__) ||
+    './';
+  return `${base}${relativePath.replace(/^\.?\//, '')}`;
+}
+
 export const RESTAURANT_INFO = {
   name: 'Miss Sushi Japanese',
   shortName: 'Miss Sushi',

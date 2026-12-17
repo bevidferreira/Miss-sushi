@@ -26,6 +26,25 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+
+          const distBundleAssets = path.join(distDir, 'assets');
+          const staticAppDir = path.resolve(__dirname, 'static-app');
+          if (fs.existsSync(distBundleAssets)) {
+            const files = fs.readdirSync(distBundleAssets);
+            const jsFile = files.find((f) => /^index-.*\.js$/.test(f));
+            const cssFile = files.find((f) => /^index-.*\.css$/.test(f));
+            if (jsFile && cssFile) {
+              fs.mkdirSync(staticAppDir, {recursive: true});
+              fs.copyFileSync(
+                path.join(distBundleAssets, jsFile),
+                path.join(staticAppDir, 'app.js')
+              );
+              fs.copyFileSync(
+                path.join(distBundleAssets, cssFile),
+                path.join(staticAppDir, 'app.css')
+              );
+            }
+          }
         },
       },
     ],

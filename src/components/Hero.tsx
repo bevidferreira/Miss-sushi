@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { MessageCircle, ArrowRight } from 'lucide-react';
-import { RESTAURANT_INFO, buildWhatsAppUrl } from '../data/menuData';
+import { RESTAURANT_INFO, buildWhatsAppUrl, getAssetUrl } from '../data/menuData';
 
 interface HeroProps {
   onReserveClick: () => void;
@@ -68,7 +68,7 @@ export function Hero({ onReserveClick }: HeroProps) {
             <div className="relative h-full min-h-[300px] overflow-hidden rounded-xl border border-neutral-200 bg-[#F7F7F5] sm:min-h-[380px]">
               {!heroImgFailed ? (
                 <img
-                  src="./assets/hero_sushi_boat.jpg"
+                  src={getAssetUrl('assets/hero_sushi_boat.jpg')}
                   alt="Barco combinado de sushi fresco no Miss Sushi Japanese em Colares"
                   referrerPolicy="no-referrer"
                   onError={() => setHeroImgFailed(true)}

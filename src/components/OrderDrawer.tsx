@@ -4,6 +4,7 @@ import {
   RESTAURANT_INFO,
   buildWhatsAppUrl,
   formatPrice,
+  getAssetUrl,
 } from '../data/menuData';
 
 interface OrderDrawerProps {
@@ -90,7 +91,7 @@ export function OrderDrawer({
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <img
-                      src={item.image}
+                      src={getAssetUrl(item.image)}
                       alt={item.name}
                       className="h-12 w-16 shrink-0 rounded-md border border-neutral-200 object-cover"
                     />

@@ -25,5 +25,23 @@
   <body class="bg-white text-[#141413] antialiased selection:bg-[#D94E14]/15 selection:text-[#141413]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var isVite = Boolean(
+          document.querySelector('script[src*="/@vite/client"], script[src*="./assets/index-"]')
+        );
+        if (!isVite) {
+          window.__ASSET_BASE__ = './public/';
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = './static-app/app.css';
+          document.head.appendChild(link);
+          var script = document.createElement('script');
+          script.type = 'module';
+          script.src = './static-app/app.js';
+          document.body.appendChild(script);
+        }
+      })();
+    </script>
   </body>
 </html>

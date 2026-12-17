@@ -14,6 +14,7 @@ import {
   MenuCategory,
   MenuItem,
   formatPrice,
+  getAssetUrl,
 } from '../data/menuData';
 
 interface MenuSectionProps {
@@ -49,7 +50,7 @@ function ProductCard({
         <div className="aspect-[4/3] w-full overflow-hidden bg-[#F7F7F5]">
           {!imgFailed ? (
             <img
-              src={item.image}
+              src={getAssetUrl(item.image)}
               alt={`${item.name} — ${categoryTitle}`}
               loading="lazy"
               referrerPolicy="no-referrer"
