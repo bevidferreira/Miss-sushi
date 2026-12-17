@@ -4,9 +4,9 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(({command}) => {
+export default defineConfig(({command, isPreview}) => {
   return {
-    base: command === 'build' ? '/Miss-sushi/' : '/',
+    base: command === 'build' || isPreview ? '/Miss-sushi/' : '/',
     plugins: [
       react(),
       tailwindcss(),

@@ -27,9 +27,10 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
+          cache-dependency-path: package-lock.json
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Install dependencies (npm ci)
+        run: npm ci --no-audit --no-fund
 
       - name: Typecheck
         run: npm run lint
@@ -37,20 +38,24 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
-      - name: Verify build output
+      - name: Verify production build output
         run: |
-          if [ ! -f dist/index.html ]; then
-            echo "Erro: dist/index.html não foi gerado." >&2
+          set -e
+          test -f dist/index.html
+          test -f dist/og-miss-sushi.jpg
+          test -f dist/favicon.svg
+          test -d dist/assets
+          if grep -q '/src/main.tsx' dist/index.html; then
+            echo "Erro: dist/index.html ainda contém /src/main.tsx." >&2
             exit 1
           fi
-          if [ ! -f dist/og-miss-sushi.jpg ]; then
-            echo "Erro: dist/og-miss-sushi.jpg em falta na pasta publicada." >&2
+          if grep -q 'static-app' dist/index.html; then
+            echo "Erro: dist/index.html ainda contém referências a static-app." >&2
             exit 1
           fi
-          if [ ! -d dist/assets ]; then
-            echo "Erro: pasta dist/assets em falta." >&2
-            exit 1
-          fi
+          ls dist/assets/index-*.js >/dev/null
+          ls dist/assets/index-*.css >/dev/null
+          grep -q '/Miss-sushi/assets/index-' dist/index.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
