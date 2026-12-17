@@ -331,7 +331,6 @@ export function ReservationSection({ cart }: ReservationSectionProps) {
 
               <div className="mt-6 border-t border-neutral-200 pt-6 text-sm text-[#575754]">
                 <p>Preço médio: {RESTAURANT_INFO.priceRange}</p>
-                <p className="mt-1">{RESTAURANT_INFO.inclusivity}</p>
               </div>
             </div>
 

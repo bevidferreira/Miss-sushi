@@ -20,8 +20,8 @@ export function Footer() {
           <p className="mt-1.5 text-sm text-[#575754]">
             {RESTAURANT_INFO.addressLine1}, {RESTAURANT_INFO.addressLine2}
           </p>
-          <p className="mt-1 text-xs text-[#575754]">
-            {RESTAURANT_INFO.phoneDisplay} · {RESTAURANT_INFO.inclusivity}
+          <p className="mt-1 text-xs text-[#575754] tabular-nums">
+            {RESTAURANT_INFO.phoneDisplay}
           </p>
         </div>
 

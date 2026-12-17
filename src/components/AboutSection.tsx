@@ -23,9 +23,9 @@ export function AboutSection() {
 
             <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-neutral-200 pt-6">
               <div>
-                <dt className="text-xs text-[#575754]">Ambiente</dt>
-                <dd className="mt-1 text-sm font-medium text-[#141413]">
-                  {RESTAURANT_INFO.inclusivity}
+                <dt className="text-xs text-[#575754]">Preço Médio</dt>
+                <dd className="mt-1 text-sm font-medium text-[#141413] tabular-nums">
+                  {RESTAURANT_INFO.priceRange}
                 </dd>
               </div>
               <div>
@@ -40,7 +40,7 @@ export function AboutSection() {
           <div className="grid grid-cols-2 gap-4 lg:col-span-6">
             <div className="overflow-hidden rounded-xl border border-neutral-200 bg-[#F7F7F5]">
               <img
-                src="/assets/products/uru-california-salmon.jpg"
+                src="./assets/products/uru-california-salmon.jpg"
                 alt="Urumaki California Salmão preparado no Miss Sushi"
                 loading="lazy"
                 referrerPolicy="no-referrer"
@@ -49,7 +49,7 @@ export function AboutSection() {
             </div>
             <div className="overflow-hidden rounded-xl border border-neutral-200 bg-[#F7F7F5]">
               <img
-                src="/assets/products/poke-miss.jpg"
+                src="./assets/products/poke-miss.jpg"
                 alt="Taça Miss Poke com salmão fresco, abacate e caju tostado"
                 loading="lazy"
                 referrerPolicy="no-referrer"
@@ -58,7 +58,7 @@ export function AboutSection() {
             </div>
             <div className="overflow-hidden rounded-xl border border-neutral-200 bg-[#F7F7F5]">
               <img
-                src="/assets/products/hot-hosso-salmao.jpg"
+                src="./assets/products/hot-hosso-salmao.jpg"
                 alt="Hot Hosso Salmão estaladiço"
                 loading="lazy"
                 referrerPolicy="no-referrer"
@@ -67,7 +67,7 @@ export function AboutSection() {
             </div>
             <div className="overflow-hidden rounded-xl border border-neutral-200 bg-[#F7F7F5]">
               <img
-                src="/assets/products/gun-salmon.jpg"
+                src="./assets/products/gun-salmon.jpg"
                 alt="Gunkan de Salmão com ovo de codorniz e trufa negra"
                 loading="lazy"
                 referrerPolicy="no-referrer"
