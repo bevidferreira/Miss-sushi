@@ -4,9 +4,9 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
   return {
-    base: './',
+    base: command === 'build' ? '/Miss-sushi/' : '/',
     plugins: [
       react(),
       tailwindcss(),
@@ -20,30 +20,11 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-          }
-
-          const distBundleAssets = path.join(distDir, 'assets');
-          const staticAppDir = path.resolve(__dirname, 'static-app');
-          if (fs.existsSync(distBundleAssets)) {
-            const files = fs.readdirSync(distBundleAssets);
-            const jsFile = files.find((f) => /^index-.*\.js$/.test(f));
-            const cssFile = files.find((f) => /^index-.*\.css$/.test(f));
-            if (jsFile && cssFile) {
-              fs.mkdirSync(staticAppDir, {recursive: true});
-              fs.copyFileSync(
-                path.join(distBundleAssets, jsFile),
-                path.join(staticAppDir, 'app.js')
-              );
-              fs.copyFileSync(
-                path.join(distBundleAssets, cssFile),
-                path.join(staticAppDir, 'app.css')
-              );
-            }
           }
         },
       },
@@ -56,7 +37,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

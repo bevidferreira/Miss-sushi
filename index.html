@@ -3,18 +3,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Miss Sushi Japanese — Colares, Sintra</title>
+    <title>Miss Sushi Japanese | Sushi em Colares, Sintra</title>
     <meta
       name="description"
-      content="Descubra um oásis de sabores japoneses em Colares, Sintra. Explore a ementa completa do Miss Sushi Japanese e reserve a sua mesa pelo WhatsApp."
+      content="Descubra o Miss Sushi Japanese em Colares, Sintra. Explore a nossa ementa de sushi, combinados, uramaki, nigiri e muito mais. Faça o seu pedido ou reserve a sua mesa facilmente."
     />
-    <meta property="og:title" content="Miss Sushi Japanese — Colares, Sintra" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://bevidferreira.github.io/Miss-sushi/" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link
+      rel="apple-touch-icon"
+      href="https://bevidferreira.github.io/Miss-sushi/og-miss-sushi.jpg"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:site_name" content="Miss Sushi Japanese" />
+    <meta property="og:url" content="https://bevidferreira.github.io/Miss-sushi/" />
+    <meta property="og:title" content="Miss Sushi Japanese | Sushi em Colares, Sintra" />
     <meta
       property="og:description"
-      content="Restaurante de sushi em Colares, Sintra. Ementa com entradas, nigiri, gunkan, combinados, uramaki, hots, poke e cocktails. Reserve via WhatsApp."
+      content="Descubra o Miss Sushi Japanese em Colares, Sintra. Explore a nossa ementa de sushi, combinados, uramaki, nigiri e muito mais. Faça o seu pedido ou reserve a sua mesa facilmente."
     />
-    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://bevidferreira.github.io/Miss-sushi/og-miss-sushi.jpg"
+    />
+    <meta
+      property="og:image:secure_url"
+      content="https://bevidferreira.github.io/Miss-sushi/og-miss-sushi.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Miss Sushi Japanese em Colares, Sintra — Barco de sushi e especialidades japonesas"
+    />
+
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Miss Sushi Japanese | Sushi em Colares, Sintra" />
+    <meta
+      name="twitter:description"
+      content="Descubra o Miss Sushi Japanese em Colares, Sintra. Explore a nossa ementa de sushi, combinados, uramaki, nigiri e muito mais. Faça o seu pedido ou reserve a sua mesa facilmente."
+    />
+    <meta
+      name="twitter:image"
+      content="https://bevidferreira.github.io/Miss-sushi/og-miss-sushi.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Miss Sushi Japanese em Colares, Sintra — Barco de sushi e especialidades japonesas"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Miss Sushi Japanese",
+        "description": "Descubra o Miss Sushi Japanese em Colares, Sintra. Explore a nossa ementa de sushi, combinados, uramaki, nigiri e muito mais. Faça o seu pedido ou reserve a sua mesa facilmente.",
+        "url": "https://bevidferreira.github.io/Miss-sushi/",
+        "image": "https://bevidferreira.github.io/Miss-sushi/og-miss-sushi.jpg",
+        "telephone": "+351961809362",
+        "servesCuisine": "Japanese, Sushi",
+        "priceRange": "15 - 30 €",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. do Atlântico 189a",
+          "addressLocality": "Colares",
+          "addressRegion": "Sintra",
+          "postalCode": "2705-284",
+          "addressCountry": "PT"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "reviewCount": "597"
+        }
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -25,23 +93,5 @@
   <body class="bg-white text-[#141413] antialiased selection:bg-[#D94E14]/15 selection:text-[#141413]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      (function () {
-        var isVite = Boolean(
-          document.querySelector('script[src*="/@vite/client"], script[src*="./assets/index-"]')
-        );
-        if (!isVite) {
-          window.__ASSET_BASE__ = './public/';
-          var link = document.createElement('link');
-          link.rel = 'stylesheet';
-          link.href = './static-app/app.css';
-          document.head.appendChild(link);
-          var script = document.createElement('script');
-          script.type = 'module';
-          script.src = './static-app/app.js';
-          document.body.appendChild(script);
-        }
-      })();
-    </script>
   </body>
 </html>

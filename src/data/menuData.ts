@@ -15,11 +15,9 @@ export interface MenuCategory {
 }
 
 export function getAssetUrl(relativePath: string): string {
-  const base =
-    (typeof window !== 'undefined' &&
-      (window as unknown as { __ASSET_BASE__?: string }).__ASSET_BASE__) ||
-    './';
-  return `${base}${relativePath.replace(/^\.?\//, '')}`;
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${relativePath.replace(/^\.?\//, '')}`;
 }
 
 export const RESTAURANT_INFO = {
